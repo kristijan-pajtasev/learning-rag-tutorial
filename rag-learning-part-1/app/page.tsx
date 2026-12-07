@@ -1,8 +1,9 @@
 'use client'
-import {useState} from "react";
+import {ChangeEvent, FormEvent, SubmitEventHandler, useState} from "react";
 
 export default function Home() {
     const [selectedCategory, setSelectedCategory] = useState("");
+    const [prompt, setPrompt] = useState("");
     const buttonOptions = [
         {label: "Shipping", value: "shipping"},
         {label: "Billing", value: "billing"},
@@ -10,9 +11,11 @@ export default function Home() {
         {label: "Account", value: "account"}
     ]
 
-    const handleSubmit = (ev) => {
+    const handleSubmit = (ev: FormEvent<HTMLFormElement>) => {
         ev.preventDefault()
+        console.log(prompt, selectedCategory)
     }
+
     return (
         <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans ">
             <main className="flex-1 w-full max-w-3xl py-32 px-16 bg-white sm:items-start">
@@ -35,10 +38,13 @@ export default function Home() {
 
                 <form onSubmit={handleSubmit} className={"mb-[1rem] flex flex-row items-center p-[0.5] gap-[1rem]"}>
                     <input type={"text"}
-                           className={"rounded-md w-full font-bold px-[1rem] py-[0.5rem] cursor-pointer border border-[#D4D4CF]"}/>
+                           onChange={(ev: ChangeEvent<HTMLInputElement>) => setPrompt(ev.target.value)}
+                           value={prompt}
+                           className={"rounded-md w-full px-[1rem] py-[0.5rem] cursor-pointer border border-[#D4D4CF]"}/>
                     <button
                         className={"rounded-md font-bold px-[1rem] py-[0.5rem] cursor-pointer border border-[#2b44a8] bg-[#2b44a8] cursor-pointer text-white"}
-                        type={"submit"}>Ask</button>
+                        type={"submit"}>Ask
+                    </button>
                 </form>
 
                 <div className={"border border-[#D4D4CF] rounded-md"}>
