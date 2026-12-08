@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
         const promptResponse = completion.choices?.[0]?.message?.content ? JSON.parse(completion.choices[0].message.content) : {}
 
         return NextResponse.json(
-            {retrievedContext, answer: promptResponse.answer, errorMessage: promptResponse.errorMessage}
+            {retrievedContext, answer: promptResponse.answer || "", errorMessage: promptResponse.errorMessage || ""}
         );
     } catch (error) {
         console.log(error)

@@ -4,6 +4,10 @@ import {ChangeEvent, FormEvent, useState} from "react";
 export default function Home() {
     const [selectedCategory, setSelectedCategory] = useState("");
     const [prompt, setPrompt] = useState("");
+    const [answer, setAnswer] = useState("");
+    const [retrievedContext, setRetrievedContext] = useState("")
+    const [hasGoodAnswer, setHasGoodAnswer] = useState(false)
+
     const buttonOptions = [
         {label: "Shipping", value: "shipping"},
         {label: "Billing", value: "billing"},
@@ -13,8 +17,7 @@ export default function Home() {
 
     const handleSubmit = async (ev: FormEvent<HTMLFormElement>) => {
         ev.preventDefault()
-        console.log(prompt, selectedCategory)
-        fetch("/api/help", {
+        const response = await fetch("/api/help", {
             method: "POST", headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json'
@@ -22,6 +25,14 @@ export default function Home() {
                 prompt, category: selectedCategory
             })
         })
+        const body: {
+            answer: string,
+            errorMessage: string,
+            retrievedContext: string
+        } = await response.json()
+        setAnswer(body.answer || body.errorMessage || "")
+        setHasGoodAnswer(!body.errorMessage)
+        setRetrievedContext(body.retrievedContext)
     }
 
     return (
@@ -60,7 +71,8 @@ export default function Home() {
                 <div className={"border border-[#D4D4CF] rounded-md"}>
                     <div className={"p-[1rem]"}>
                         <div className={"text-[#5f5f5f] mb-[0.5rem]"}>ANSWER</div>
-                        <div>Returns are accepted within 30 days of delivery, so after that we can{"'"}t offer a refund. If
+                        <div>Returns are accepted within 30 days of delivery, so after that we can{"'"}t offer a refund.
+                            If
                             the item is faulty, though, it{"'"}s covered by our 12-month warranty. Contact us and we"ll
                             arrange a repair or replacement.
                         </div>
