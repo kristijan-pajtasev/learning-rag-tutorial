@@ -14,7 +14,7 @@ RAG fixes that. Before the model answers, you find the information it needs and 
  
 | Part | Topic | Code | Article |
 | --- | --- | --- | --- |
-| 1 | The simplest RAG that actually works. The user picks a topic and we load its FAQ. | [rag-learning-part-1](./rag-learning-part-1) |https://dev.to/hi_iam_chris/learning-rag-part-1-the-simplest-rag-that-actually-works-69h
+| 1 | The simplest RAG that actually works. The user picks a topic and we load its FAQ. | [rag-learning-part-1](./rag-learning-part-1) |[The simplest RAG that actually works](https://dev.to/hi_iam_chris/learning-rag-part-1-the-simplest-rag-that-actually-works-69h)
 |
 | 2 | The app figures out the topic by itself | _coming soon_ | _coming soon_ |
 | 3 | Search by meaning with embeddings | _coming soon_ | _coming soon_ |
