@@ -8,8 +8,8 @@ type HelpRequest = {
     category: Category;
 };
 
-const categoryTextToPromptText = (category: string, categoryText: Array<{ question: string, answer: string }>) => {
-
+const categoryTextToPromptText = (categoryText: Array<{ question: string, answer: string }>) => {
+    return categoryText.map(faq => `Q: ${faq.question}\nA: ${faq.answer}`).join("\n\n");
 }
 
 export async function POST(request: NextRequest) {
@@ -18,9 +18,9 @@ export async function POST(request: NextRequest) {
         const {prompt, category}: HelpRequest = body;
 
         const categoryQuestions = data[category];
-
+        const retrievedContext = categoryTextToPromptText(data[category].faqs)
         return NextResponse.json(
-            {prompt, category, categoryText: categoryQuestions}
+            {prompt, category, categoryText: categoryQuestions, retrievedContext}
         );
     } catch (error) {
         return NextResponse.json(
