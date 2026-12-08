@@ -8,7 +8,7 @@ type HelpRequest = {
     category: Category;
 };
 
-const categoryTextToPromptText = (categoryText: Array<{ question: string, answer: string }>) => {
+const getCategoryContext = (categoryText: Array<{ question: string, answer: string }>) => {
     return categoryText.map(faq => `Q: ${faq.question}\nA: ${faq.answer}`).join("\n\n");
 }
 
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
         const {prompt, category}: HelpRequest = body;
 
         const categoryQuestions = data[category];
-        const retrievedContext = categoryTextToPromptText(data[category].faqs)
+        const retrievedContext = getCategoryContext(data[category].faqs)
         return NextResponse.json(
             {prompt, category, categoryText: categoryQuestions, retrievedContext}
         );
