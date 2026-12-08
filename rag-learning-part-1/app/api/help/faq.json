@@ -1,0 +1,122 @@
+{
+  "shipping": {
+    "title": "Shipping",
+    "faqs": [
+      {
+        "question": "How long does delivery take?",
+        "answer": "Orders within the EU arrive in 2–4 business days. Orders to other countries take 5–10 business days."
+      },
+      {
+        "question": "Do you ship internationally?",
+        "answer": "Yes, to all EU countries plus the UK, Switzerland and Norway. We don't ship outside Europe yet."
+      },
+      {
+        "question": "How much does shipping cost?",
+        "answer": "Shipping is free on orders over €50. Below that, standard delivery costs €4.90 within the EU and €9.90 elsewhere."
+      },
+      {
+        "question": "How can I track my order?",
+        "answer": "You get an email with a tracking link when your order ships. You can also find it under Account › Orders."
+      },
+      {
+        "question": "What if my order arrives late?",
+        "answer": "If delivery is more than 3 business days late, we refund the delivery fee. Contact us with your order number (for example NK-4471)."
+      },
+      {
+        "question": "Can I change my delivery address after ordering?",
+        "answer": "Yes, until the order ships. Go to Account › Orders and choose Edit address, or contact support."
+      },
+      {
+        "question": "Do large items ship differently?",
+        "answer": "Yes. Furniture and floor lamps, such as the Lumo Floor Lamp (NK-L210), ship by courier in 5–7 business days. The courier calls you to book a delivery time."
+      }
+    ]
+  },
+  "billing": {
+    "title": "Billing",
+    "faqs": [
+      {
+        "question": "Which payment methods do you accept?",
+        "answer": "Visa, Mastercard, PayPal, Apple Pay and bank transfer."
+      },
+      {
+        "question": "When will I be charged?",
+        "answer": "Card and PayPal payments are charged when your order ships. Bank transfers must arrive within 5 days, or the order is cancelled."
+      },
+      {
+        "question": "How long do refunds take?",
+        "answer": "Once approved, refunds reach your original payment method within 5 business days."
+      },
+      {
+        "question": "Can I get an invoice?",
+        "answer": "Yes. A PDF invoice is attached to your shipping confirmation email and is also under Account › Orders."
+      },
+      {
+        "question": "Do your prices include VAT?",
+        "answer": "Yes for EU customers. Customers outside the EU see prices without VAT at checkout."
+      },
+      {
+        "question": "Do you offer discount codes?",
+        "answer": "Newsletter subscribers get occasional codes. Only one code can be used per order."
+      }
+    ]
+  },
+  "returns": {
+    "title": "Returns",
+    "faqs": [
+      {
+        "question": "How long do I have to return an item?",
+        "answer": "30 days from delivery. Items must be unused and in their original packaging."
+      },
+      {
+        "question": "How do I start a return?",
+        "answer": "Go to Account › Orders, choose the order and click Return items. A prepaid return label arrives by email."
+      },
+      {
+        "question": "Who pays for return shipping?",
+        "answer": "Returns are free within the EU. From other countries, return shipping costs €9.90 and is deducted from your refund."
+      },
+      {
+        "question": "What if my item is faulty?",
+        "answer": "All products have a 12-month warranty. Send us a photo of the fault and we'll repair or replace it free of charge."
+      },
+      {
+        "question": "Can I exchange an item instead?",
+        "answer": "Yes, for another colour or size of the same product, if it's in stock. Choose Exchange when you start the return."
+      },
+      {
+        "question": "Which items can't be returned?",
+        "answer": "Personalised items, and opened candles or textiles for hygiene reasons."
+      }
+    ]
+  },
+  "account": {
+    "title": "Account",
+    "faqs": [
+      {
+        "question": "Do I need an account to order?",
+        "answer": "No, guest checkout works. An account makes tracking orders and starting returns easier."
+      },
+      {
+        "question": "How do I reset my password?",
+        "answer": "Click Forgot password on the sign-in page. The reset link is valid for 1 hour."
+      },
+      {
+        "question": "How do I change my email address?",
+        "answer": "Go to Account › Settings › Profile. We send a confirmation link to the new address."
+      },
+      {
+        "question": "How do I unsubscribe from the newsletter?",
+        "answer": "Click Unsubscribe at the bottom of any newsletter, or turn it off under Account › Settings › Notifications."
+      },
+      {
+        "question": "Can I delete my account?",
+        "answer": "Yes, under Account › Settings › Privacy. Invoices are kept only as long as the law requires."
+      },
+      {
+        "question": "Do you store my card details?",
+        "answer": "No. Payments are handled by our payment provider, and Nook never sees or stores your card number."
+      }
+    ]
+  }
+}
