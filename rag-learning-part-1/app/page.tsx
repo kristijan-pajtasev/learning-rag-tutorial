@@ -7,6 +7,7 @@ export default function Home() {
     const [answer, setAnswer] = useState("");
     const [retrievedContext, setRetrievedContext] = useState("")
     const [hasGoodAnswer, setHasGoodAnswer] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
 
     const buttonOptions = [
         {label: "Shipping", value: "shipping"},
@@ -16,6 +17,11 @@ export default function Home() {
     ]
 
     const handleSubmit = async (ev: FormEvent<HTMLFormElement>) => {
+        setIsLoading(true)
+        setAnswer("")
+        setHasGoodAnswer(false)
+        setRetrievedContext("")
+
         ev.preventDefault()
         const response = await fetch("/api/help", {
             method: "POST", headers: {
@@ -30,6 +36,7 @@ export default function Home() {
             errorMessage: string,
             retrievedContext: string
         } = await response.json()
+        setIsLoading(false)
         setAnswer(body.answer || body.errorMessage || "")
         setHasGoodAnswer(!body.errorMessage)
         setRetrievedContext(body.retrievedContext)
@@ -62,9 +69,9 @@ export default function Home() {
                            placeholder={"e.g. Can I return an item after 30 days?"}
                            className={"rounded-md w-full px-[1rem] py-[0.5rem] border border-[#D4D4CF]"}/>
                     <button
-                        className={"rounded-md font-bold px-[1rem] py-[0.5rem] border border-[#2b44a8] bg-[#2b44a8] cursor-pointer text-white disabled:bg-[#B5BEE1] disabled:border-[#B5BEE1] disabled:cursor-not-allowed"}
-                        disabled={!selectedCategory || !prompt.trim()}
-                        type={"submit"}>Ask
+                        className={"rounded-md text-nowrap font-bold px-[1rem] py-[0.5rem] border border-[#2b44a8] bg-[#2b44a8] cursor-pointer text-white disabled:bg-[#B5BEE1] disabled:border-[#B5BEE1] disabled:cursor-not-allowed"}
+                        disabled={isLoading || !selectedCategory || !prompt.trim()}
+                        type={"submit"}>{isLoading ? "Please wait ..." : "Ask"}
                     </button>
                 </form>
 
