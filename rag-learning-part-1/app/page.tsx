@@ -11,9 +11,17 @@ export default function Home() {
         {label: "Account", value: "account"}
     ]
 
-    const handleSubmit = (ev: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (ev: FormEvent<HTMLFormElement>) => {
         ev.preventDefault()
         console.log(prompt, selectedCategory)
+        fetch("/api/help", {
+            method: "POST", headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }, body: JSON.stringify({
+                prompt, category: selectedCategory
+            })
+        })
     }
 
     return (
@@ -39,12 +47,12 @@ export default function Home() {
                 <form onSubmit={handleSubmit} className={"mb-[1rem] flex flex-row items-center p-[0.5rem] gap-[1rem]"}>
                     <input type={"text"}
                            onChange={(ev: ChangeEvent<HTMLInputElement>) => setPrompt(ev.target.value)}
-                           value={prompt.trim()}
+                           value={prompt}
                            placeholder={"e.g. Can I return an item after 30 days?"}
                            className={"rounded-md w-full px-[1rem] py-[0.5rem] border border-[#D4D4CF]"}/>
                     <button
                         className={"rounded-md font-bold px-[1rem] py-[0.5rem] border border-[#2b44a8] bg-[#2b44a8] cursor-pointer text-white disabled:bg-[#B5BEE1] disabled:border-[#B5BEE1] disabled:cursor-not-allowed"}
-                        disabled={!selectedCategory || !prompt}
+                        disabled={!selectedCategory || !prompt.trim()}
                         type={"submit"}>Ask
                     </button>
                 </form>
@@ -52,8 +60,8 @@ export default function Home() {
                 <div className={"border border-[#D4D4CF] rounded-md"}>
                     <div className={"p-[1rem]"}>
                         <div className={"text-[#5f5f5f] mb-[0.5rem]"}>ANSWER</div>
-                        <div>Returns are accepted within 30 days of delivery, so after that we can't offer a refund. If
-                            the item is faulty, though, it's covered by our 12-month warranty. Contact us and we'll
+                        <div>Returns are accepted within 30 days of delivery, so after that we can{"'"}t offer a refund. If
+                            the item is faulty, though, it{"'"}s covered by our 12-month warranty. Contact us and we"ll
                             arrange a repair or replacement.
                         </div>
                     </div>
