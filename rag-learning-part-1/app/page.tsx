@@ -1,5 +1,5 @@
 'use client'
-import {ChangeEvent, FormEvent, SubmitEventHandler, useState} from "react";
+import {ChangeEvent, FormEvent, useState} from "react";
 
 export default function Home() {
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -7,7 +7,7 @@ export default function Home() {
     const buttonOptions = [
         {label: "Shipping", value: "shipping"},
         {label: "Billing", value: "billing"},
-        {label: "Returns", value: "rReturns"},
+        {label: "Returns", value: "returns"},
         {label: "Account", value: "account"}
     ]
 
@@ -24,7 +24,7 @@ export default function Home() {
 
                 <div className={"flex flex-row items-center gap-[1rem] mb-[1rem]"}>
                     {buttonOptions.map(buttonOption => {
-                        return <botton
+                        return <button
                             onClick={() => setSelectedCategory(buttonOption.value)}
                             className={"rounded-full font-bold px-[1rem] py-[0.5rem] cursor-pointer border border-[#D4D4CF]"}
                             style={{
@@ -32,17 +32,19 @@ export default function Home() {
                                 backgroundColor: selectedCategory === buttonOption.value ? "#2b44a8" : "white",
                                 color: selectedCategory === buttonOption.value ? "white" : "black",
                             }}
-                            key={buttonOption.value}>{buttonOption.label}</botton>
+                            key={buttonOption.value}>{buttonOption.label}</button>
                     })}
                 </div>
 
-                <form onSubmit={handleSubmit} className={"mb-[1rem] flex flex-row items-center p-[0.5] gap-[1rem]"}>
+                <form onSubmit={handleSubmit} className={"mb-[1rem] flex flex-row items-center p-[0.5rem] gap-[1rem]"}>
                     <input type={"text"}
                            onChange={(ev: ChangeEvent<HTMLInputElement>) => setPrompt(ev.target.value)}
-                           value={prompt}
-                           className={"rounded-md w-full px-[1rem] py-[0.5rem] cursor-pointer border border-[#D4D4CF]"}/>
+                           value={prompt.trim()}
+                           placeholder={"e.g. Can I return an item after 30 days?"}
+                           className={"rounded-md w-full px-[1rem] py-[0.5rem] border border-[#D4D4CF]"}/>
                     <button
-                        className={"rounded-md font-bold px-[1rem] py-[0.5rem] cursor-pointer border border-[#2b44a8] bg-[#2b44a8] cursor-pointer text-white"}
+                        className={"rounded-md font-bold px-[1rem] py-[0.5rem] border border-[#2b44a8] bg-[#2b44a8] cursor-pointer text-white disabled:bg-[#B5BEE1] disabled:border-[#B5BEE1] disabled:cursor-not-allowed"}
+                        disabled={!selectedCategory || !prompt}
                         type={"submit"}>Ask
                     </button>
                 </form>
