@@ -2,7 +2,7 @@
 
 This is the code for the first part of my Learning RAG series. It's a small help center for a made-up online shop called Nook. You pick a topic, ask a question, and the AI answers using only the shop's FAQ.
 
-📖 Article: _link coming soon_
+https://dev.to/hi_iam_chris/learning-rag-part-1-the-simplest-rag-that-actually-works-69h
 
 ## What it does
 
