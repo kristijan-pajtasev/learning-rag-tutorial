@@ -55,7 +55,7 @@ export default function Home() {
                     })}
                 </div>
 
-                <form onSubmit={handleSubmit} className={"mb-[1rem] flex flex-row items-center p-[0.5rem] gap-[1rem]"}>
+                <form onSubmit={handleSubmit} className={"mb-[1rem] flex flex-row items-center gap-[1rem]"}>
                     <input type={"text"}
                            onChange={(ev: ChangeEvent<HTMLInputElement>) => setPrompt(ev.target.value)}
                            value={prompt}
@@ -68,19 +68,24 @@ export default function Home() {
                     </button>
                 </form>
 
-                <div className={"border border-[#D4D4CF] rounded-md"}>
-                    <div className={"p-[1rem]"}>
-                        <div className={"text-[#5f5f5f] mb-[0.5rem]"}>ANSWER</div>
-                        <div>Returns are accepted within 30 days of delivery, so after that we can{"'"}t offer a refund.
-                            If
-                            the item is faulty, though, it{"'"}s covered by our 12-month warranty. Contact us and we"ll
-                            arrange a repair or replacement.
+                {answer ? (
+                    <div className={"border border-[#D4D4CF] rounded-md"}>
+                        <div className={"p-[1rem]"}>
+                            <div className={"text-[#5f5f5f] mb-[0.5rem]"}>{hasGoodAnswer ? "ANSWER" : "NOT IN FAQ"}</div>
+                            <div>
+                                {answer}
+                            </div>
+                        </div>
+                        <div className={"p-[1rem] border-t border-[#D4D4CF]"}>
+                            <div className={"text-[#5f5f5f] mb-[0.5rem]"}>What AI was given</div>
+                            <div className={"text-[#5f5f5f] mb-[0.5rem]"}>
+                                <pre className={"overflow-x-auto"}>
+                                    {retrievedContext}
+                                </pre>
+                            </div>
                         </div>
                     </div>
-                    <div className={"p-[1rem] border-t border-[#D4D4CF]"}>
-                        <div className={"text-[#5f5f5f] mb-[0.5rem]"}>What AI was given</div>
-                    </div>
-                </div>
+                ) : null}
             </main>
         </div>
     );
